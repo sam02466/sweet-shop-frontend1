@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-paper-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  /* Visible keyboard focus everywhere — never suppressed. */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(122, 29, 43, 0.35);
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: #7a1d2b;
+    color: #fbf3de;
+  }
+}
+
+@layer utilities {
+  .container-shop {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Signature motif: a scalloped edge, like the paper doily under a tray
+     of mithai, used sparingly to mark a transition between a brand
+     moment (maroon band) and a functional content band (paper). */
+  .scallop-top {
+    position: relative;
+  }
+  .scallop-top::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-image: radial-gradient(circle at 10px 0, transparent 10px, currentColor 10.5px);
+    background-size: 20px 12px;
+    background-repeat: repeat-x;
+    color: inherit;
+  }
+
+  /* Perforated "token stub" edge used on price tags / the order-confirmation
+     ticket — evokes the paper chit handed over at a mithai counter. */
+  .stub-edge-right {
+    position: relative;
+  }
+  .stub-edge-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -1px;
+    width: 1px;
+    background-image: radial-gradient(circle, #fbf3de 3px, transparent 3.5px);
+    background-size: 100% 14px;
+    background-repeat: repeat-y;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-paper-deep;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(251, 243, 222, 0.7),
+      transparent
+    );
+    background-size: 400px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
